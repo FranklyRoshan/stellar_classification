@@ -1,0 +1,2 @@
+Model,Default CV Macro F1,Tuned CV Macro F1,Gain,Fold Std (tuned),Gain Larger than Fold Std
+Random Forest,0.9753742851018286,0.9762148903621088,0.0008406052602802916,0.0012262836196692474,False

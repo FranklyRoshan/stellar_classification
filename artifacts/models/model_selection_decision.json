@@ -1,0 +1,33 @@
+{
+    "selected_model": "Random Forest",
+    "selected_feature_set": "B_photometric_redshift",
+    "selected_features": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift"
+    ],
+    "cv_macro_f1": 0.9753742851018286,
+    "cv_standard_deviation": 0.00111405829920891,
+    "cv_balanced_accuracy": 0.972212620067903,
+    "cv_accuracy": 0.9788859076788936,
+    "std_multiplier": 1.0,
+    "equivalent_combinations": [
+        {
+            "Model": "Random Forest",
+            "Feature Set": "B_photometric_redshift"
+        },
+        {
+            "Model": "Random Forest",
+            "Feature Set": "C_photometric_redshift_coordinates"
+        }
+    ],
+    "selection_basis": "cross-validated development results of the training split (test set not used)",
+    "random_state": 42
+}

@@ -1,0 +1,160 @@
+{
+    "model": "Random Forest",
+    "scikit_learn_version": "1.9.1",
+    "random_state": 42,
+    "feature_set": "B_photometric_redshift",
+    "features": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift"
+    ],
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "selected_in_section_16_4": true,
+    "default_cv_macro_f1": 0.9753742851018286,
+    "best_parameters": {
+        "min_samples_split": 5,
+        "min_samples_leaf": 5,
+        "max_samples": null,
+        "max_features": 0.5,
+        "max_depth": 30,
+        "criterion": "gini",
+        "class_weight": null
+    },
+    "tuning_trees": 200,
+    "final_trees": 500,
+    "search_space": {
+        "max_depth": [
+            null,
+            10,
+            15,
+            20,
+            30
+        ],
+        "min_samples_leaf": [
+            1,
+            2,
+            5,
+            10,
+            20
+        ],
+        "min_samples_split": [
+            2,
+            5,
+            10,
+            20
+        ],
+        "max_features": [
+            "sqrt",
+            "log2",
+            0.5,
+            1.0
+        ],
+        "max_samples": [
+            null,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "criterion": [
+            "gini",
+            "entropy"
+        ],
+        "class_weight": [
+            "balanced",
+            "balanced_subsample",
+            null
+        ]
+    },
+    "search_iterations": 30,
+    "feature_set_comparison": [
+        {
+            "Feature Set": "B_photometric_redshift",
+            "Number of Features": 10,
+            "CV Macro F1 (mean)": 0.9753742851018286,
+            "CV Macro F1 (std)": 0.00111405829920891,
+            "CV Balanced Accuracy (mean)": 0.972212620067903,
+            "CV Accuracy (mean)": 0.9788859076788936,
+            "Fit Time (s)": 84.52061023712159
+        },
+        {
+            "Feature Set": "C_photometric_redshift_coordinates",
+            "Number of Features": 12,
+            "CV Macro F1 (mean)": 0.9748099233649719,
+            "CV Macro F1 (std)": 0.0008905775032016201,
+            "CV Balanced Accuracy (mean)": 0.9720457544827547,
+            "CV Accuracy (mean)": 0.9783233693948603,
+            "Fit Time (s)": 69.8319239616394
+        },
+        {
+            "Feature Set": "A_photometric",
+            "Number of Features": 9,
+            "CV Macro F1 (mean)": 0.853269500493672,
+            "CV Macro F1 (std)": 0.003151635974441222,
+            "CV Balanced Accuracy (mean)": 0.8451111203128008,
+            "CV Accuracy (mean)": 0.8864164610050598,
+            "Fit Time (s)": 91.97640137672424
+        }
+    ],
+    "tree_convergence": [
+        {
+            "Trees": 25,
+            "Validation Macro F1": 0.9744402901970108
+        },
+        {
+            "Trees": 50,
+            "Validation Macro F1": 0.9752977789136454
+        },
+        {
+            "Trees": 100,
+            "Validation Macro F1": 0.9755806941334618
+        },
+        {
+            "Trees": 200,
+            "Validation Macro F1": 0.9749832382367348
+        },
+        {
+            "Trees": 300,
+            "Validation Macro F1": 0.9753372693485418
+        },
+        {
+            "Trees": 500,
+            "Validation Macro F1": 0.9753976722714589
+        }
+    ],
+    "best_cv_macro_f1": 0.9762148903621088,
+    "metrics": {
+        "train_resubstitution": {
+            "Accuracy": 0.9864239817986349,
+            "Balanced Accuracy": 0.9811889219424575,
+            "Macro Precision": 0.987359638212427,
+            "Macro Recall": 0.9811889219424575,
+            "Macro F1": 0.9841839398376068,
+            "Weighted F1": 0.9863527854111561,
+            "MCC": 0.9759021963932296,
+            "Macro ROC-AUC (OvR)": 0.9996544603137151,
+            "Log Loss": 0.035720320096249064
+        },
+        "cv_out_of_fold": {
+            "Accuracy": 0.9793484511338351,
+            "Balanced Accuracy": 0.9725740614950261,
+            "Macro Precision": 0.9793991963193044,
+            "Macro Recall": 0.9725740614950261,
+            "Macro F1": 0.9758735159021509,
+            "Weighted F1": 0.9792226392158784,
+            "MCC": 0.9633085087864715,
+            "Macro ROC-AUC (OvR)": 0.9964905715525793,
+            "Log Loss": 0.0712823260724047
+        }
+    }
+}

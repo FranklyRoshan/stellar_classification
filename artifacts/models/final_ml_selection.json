@@ -1,0 +1,35 @@
+{
+    "final_ml_model": "Random Forest",
+    "feature_set": "B_photometric_redshift",
+    "features": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift"
+    ],
+    "best_parameters": {
+        "min_samples_split": 5,
+        "min_samples_leaf": 5,
+        "max_samples": null,
+        "max_features": 0.5,
+        "max_depth": 30,
+        "criterion": "gini",
+        "class_weight": null
+    },
+    "selected_in": "Section 16.4 (comparative selection over five candidates and three feature sets)",
+    "default_cv_macro_f1": 0.9753742851018286,
+    "tuned_cv_macro_f1": 0.9762148903621088,
+    "selection_basis": "out-of-fold development predictions of the training split (test set not used)",
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "random_state": 42
+}

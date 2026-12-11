@@ -1,0 +1,4 @@
+Model A,Model B,A only correct,B only correct,p-value (exact),p-value (Holm),Significant
+Random Forest,Logistic Regression (default baseline),2283,386,0.0,0.0,True
+Random Forest,Dummy (prior),31380,592,0.0,0.0,True
+Logistic Regression (default baseline),Dummy (prior),31398,2507,0.0,0.0,True

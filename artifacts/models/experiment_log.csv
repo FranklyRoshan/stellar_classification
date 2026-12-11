@@ -1,0 +1,30 @@
+Stage,Model,Feature Set,Configuration,Macro F1,Balanced Accuracy,Accuracy,Fit Time (s),Note
+"Baseline (Dummy Classifier, CV)",Dummy (Prior),none (features ignored),{'strategy': 'prior'},0.24855479236076844,0.3333333333333333,0.5944695849653874,0.12676706314086914,
+"Baseline (Dummy Classifier, CV)",Dummy (Stratified),none (features ignored),{'strategy': 'stratified'},0.33567138265908986,0.3356803182426119,0.43644521678716935,0.06557230949401856,
+Feature-set comparison (CV),Logistic Regression,C_photometric_redshift_coordinates,{'hyperparameters': 'defaults'},0.9519256569547183,0.960547219539639,0.9573217778542713,0.7231779098510742,
+Feature-set comparison (CV),Logistic Regression,B_photometric_redshift,{'hyperparameters': 'defaults'},0.9501178661366974,0.9595330057988448,0.9556341528440164,0.7524042129516602,
+Feature-set comparison (CV),Logistic Regression,A_photometric,{'hyperparameters': 'defaults'},0.6467399901696353,0.6882326575411175,0.6730629245087913,0.3523842811584473,
+Feature-set comparison (CV),Random Forest,B_photometric_redshift,{'hyperparameters': 'defaults'},0.9753742851018286,0.972212620067903,0.9788859076788936,84.52061023712159,
+Feature-set comparison (CV),Random Forest,C_photometric_redshift_coordinates,{'hyperparameters': 'defaults'},0.9748099233649719,0.9720457544827547,0.9783233693948603,69.8319239616394,
+Feature-set comparison (CV),Random Forest,A_photometric,{'hyperparameters': 'defaults'},0.853269500493672,0.8451111203128008,0.8864164610050598,91.97640137672424,
+Feature-set comparison (CV),XGBoost,C_photometric_redshift_coordinates,{'hyperparameters': 'defaults'},0.9734719165436362,0.974422334830192,0.9769107514150251,11.325202369689942,
+Feature-set comparison (CV),XGBoost,B_photometric_redshift,{'hyperparameters': 'defaults'},0.9728976400493661,0.9740617219729326,0.9764107084421243,10.980457592010499,
+Feature-set comparison (CV),XGBoost,A_photometric,{'hyperparameters': 'defaults'},0.8485551132434281,0.8562593530152126,0.8784283398572518,11.457272243499755,
+Feature-set comparison (CV),KNN,B_photometric_redshift,{'hyperparameters': 'defaults'},0.9614689574948004,0.9593582677841758,0.9666850029170704,0.36517043113708497,
+Feature-set comparison (CV),KNN,C_photometric_redshift_coordinates,{'hyperparameters': 'defaults'},0.9560563680467947,0.9552709384421911,0.9619346442931906,0.4008963584899902,
+Feature-set comparison (CV),KNN,A_photometric,{'hyperparameters': 'defaults'},0.850315590154873,0.8437784412167455,0.8834662242649699,0.31733169555664065,
+Feature-set comparison (CV),Residual MLP,B_photometric_redshift,{'hyperparameters': 'defaults'},0.9697437887327218,0.972582637098332,0.973410501395492,134.0121470451355,
+Feature-set comparison (CV),Residual MLP,C_photometric_redshift_coordinates,{'hyperparameters': 'defaults'},0.9690860438236364,0.9718208696974164,0.9728479631114588,132.7108709335327,
+Feature-set comparison (CV),Residual MLP,A_photometric,{'hyperparameters': 'defaults'},0.8526657418708087,0.8620803072090746,0.8812410898821568,172.52860269546508,
+DL ladder (validation),MLP,B_photometric_redshift,"{'architecture': 'plain', 'width': 128, 'n_blocks': 0, 'dropout': 0.0, 'weight_decay': 0.0, 'lr': 0.001, 'batch_size': 512, 'label_smoothing': 0.0, 'batch_norm': False}",0.9699290855079852,0.971906884104851,,17.218732833862305,L0 plain MLP
+DL ladder (validation),MLP,B_photometric_redshift,"{'architecture': 'plain', 'width': 128, 'n_blocks': 0, 'dropout': 0.0, 'weight_decay': 0.0, 'lr': 0.001, 'batch_size': 512, 'label_smoothing': 0.0, 'batch_norm': True}",0.97030013763806,0.9718422328043299,,17.76586103439331,L1 + batch normalization
+DL ladder (validation),MLP,B_photometric_redshift,"{'architecture': 'plain', 'width': 128, 'n_blocks': 0, 'dropout': 0.1, 'weight_decay': 0.0, 'lr': 0.001, 'batch_size': 512, 'label_smoothing': 0.0, 'batch_norm': True}",0.9696619168218368,0.9717345859076225,,35.29568302631378,L2 + dropout (0.1)
+DL ladder (validation),MLP,B_photometric_redshift,"{'architecture': 'plain', 'width': 128, 'n_blocks': 0, 'dropout': 0.1, 'weight_decay': 0.0001, 'lr': 0.001, 'batch_size': 512, 'label_smoothing': 0.0, 'batch_norm': True}",0.9704631301423722,0.97260602936671,,57.097105979919434,L3 + weight decay (1e-4)
+DL ladder (validation),MLP,B_photometric_redshift,"{'architecture': 'residual', 'width': 128, 'n_blocks': 2, 'dropout': 0.1, 'weight_decay': 0.0001, 'lr': 0.001, 'batch_size': 512, 'label_smoothing': 0.0}",0.9713070057241411,0.9748863083894915,,112.71497797966003,L4 residual blocks (default)
+Model selection (CV),Random Forest,B_photometric_redshift,default configuration,0.9753742851018286,0.972212620067903,0.9788859076788936,,selected for hyperparameter tuning in Section 16.4
+Tuning (CV),Random Forest,B_photometric_redshift,"{'min_samples_split': 5, 'min_samples_leaf': 5, 'max_samples': None, 'max_features': 0.5, 'max_depth': 30, 'criterion': 'gini', 'class_weight': None}",0.9762148903621088,,,,"selected in Section 16.4, tuned on the training folds"
+Final fit (OOF),Random Forest,B_photometric_redshift,"{'min_samples_split': 5, 'min_samples_leaf': 5, 'max_samples': None, 'max_features': 0.5, 'max_depth': 30, 'criterion': 'gini', 'class_weight': None}",0.9758735159021509,0.9725740614950261,0.9793484511338351,,out-of-fold predictions of the training split
+Final ML model (OOF),Random Forest,B_photometric_redshift,"{'min_samples_split': 5, 'min_samples_leaf': 5, 'max_samples': None, 'max_features': 0.5, 'max_depth': 30, 'criterion': 'gini', 'class_weight': None}",0.9758735159021509,0.9725740614950261,0.9793484511338351,,"selected in Section 16.4, tuned in Section 17"
+Final test,Dummy (prior),,,0.24855745107877572,0.3333333333333333,0.5944797239861993,,single test evaluation
+Final test,Logistic Regression (default baseline),,,0.9501565058802853,0.9596361667914658,0.9556477823891194,,single test evaluation
+Final test,Final ML (Random Forest),,,0.9768663987590297,0.9740543120366335,0.9801490074503725,,single test evaluation

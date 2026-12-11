@@ -1,0 +1,27 @@
+{# Model status panel. The model's name is not repeated here: the active tab above already shows it. #}
+<div class="model-body">
+<div class="model-head">
+  <div class="model-main">
+    <span class="pills">
+      {% if facts.best %}<span class="pill pill-best">Best model</span>{% endif %}
+      {% if facts.feature_set %}<span class="pill">Set {{ facts.feature_set }}</span>{% endif %}
+    </span>
+    {% if facts.blurb %}<p class="model-blurb">{{ facts.blurb }}</p>{% endif %}
+  </div>
+  <div class="model-side">
+    <span class="model-inputs">Needs: {{ facts.inputs|join(", ") }}</span>
+    <span class="model-inputs">{{ facts.file }} · {{ "%.1f"|format(facts.size_mb) }} MB</span>
+  </div>
+</div>
+<div class="tiles" style="--n: {{ facts.hyperparams|length + 5 }}">
+  {% for label, value in facts.hyperparams %}
+  <div class="tile"><div class="k">{{ label }}</div><div class="v" title="{{ value }}">{{ value }}</div></div>
+  {% endfor %}
+  <div class="tile"><div class="k">Test macro-F1</div><div class="v">{{ facts.f1 }}</div></div>
+  <div class="tile"><div class="k">Accuracy</div><div class="v">{{ facts.accuracy }}</div></div>
+  <div class="tile"><div class="k">ROC-AUC</div><div class="v">{{ facts.roc_auc }}</div></div>
+  <div class="tile"><div class="k">Features</div><div class="v">{{ facts.features }}</div></div>
+  <div class="tile"><div class="k">Inputs</div><div class="v">{{ facts.n_inputs }}</div></div>
+</div>
+</div>
+</div>

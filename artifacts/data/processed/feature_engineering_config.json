@@ -1,0 +1,81 @@
+{
+    "random_state": 42,
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "class_weights": {
+        "0": 0.5607239489142168,
+        "1": 1.7581871730625522,
+        "2": 1.5436301184824979
+    },
+    "redshift_linear_threshold": 0.0010006922855944561,
+    "ml_feature_sets": {
+        "A_photometric": [
+            "u",
+            "g",
+            "r",
+            "i",
+            "z",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z"
+        ],
+        "B_photometric_redshift": [
+            "u",
+            "g",
+            "r",
+            "i",
+            "z",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z",
+            "redshift"
+        ],
+        "C_photometric_redshift_coordinates": [
+            "u",
+            "g",
+            "r",
+            "i",
+            "z",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z",
+            "redshift",
+            "alpha",
+            "delta"
+        ]
+    },
+    "dl_feature_sets": {
+        "A_photometric": [
+            "r",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z"
+        ],
+        "B_photometric_redshift": [
+            "r",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z",
+            "redshift_symlog"
+        ],
+        "C_photometric_redshift_coordinates": [
+            "r",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z",
+            "redshift_symlog",
+            "alpha_sin",
+            "alpha_cos",
+            "delta"
+        ]
+    }
+}

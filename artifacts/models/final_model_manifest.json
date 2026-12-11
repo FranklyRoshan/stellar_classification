@@ -1,0 +1,108 @@
+{
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "label_mapping": {
+        "GALAXY": 0,
+        "QSO": 1,
+        "STAR": 2
+    },
+    "final_ml": {
+        "model": "Random Forest",
+        "artifact": "random_forest.joblib",
+        "feature_set": "B_photometric_redshift",
+        "features_in_order": [
+            "u",
+            "g",
+            "r",
+            "i",
+            "z",
+            "u_g",
+            "g_r",
+            "r_i",
+            "i_z",
+            "redshift"
+        ],
+        "best_parameters": {
+            "min_samples_split": 5,
+            "min_samples_leaf": 5,
+            "max_samples": null,
+            "max_features": 0.5,
+            "max_depth": 30,
+            "criterion": "gini",
+            "class_weight": null
+        },
+        "selection": {
+            "section": "16.4",
+            "cv_macro_f1_default": 0.9753742851018286,
+            "cv_standard_deviation": 0.00111405829920891,
+            "candidates_compared": [
+                "Logistic Regression",
+                "Random Forest",
+                "XGBoost",
+                "KNN",
+                "Residual MLP"
+            ],
+            "decision_file": "model_selection_decision.json"
+        },
+        "test_metrics": {
+            "Accuracy": 0.9801490074503725,
+            "Balanced Accuracy": 0.9740543120366335,
+            "Macro Precision": 0.9798363488509518,
+            "Macro Recall": 0.9740543120366335,
+            "Macro F1": 0.9768663987590297,
+            "Weighted F1": 0.9800484086513235,
+            "MCC": 0.9647333559293547,
+            "Macro ROC-AUC (OvR)": 0.9969349790966345,
+            "Log Loss": 0.06709921651475304
+        }
+    },
+    "baselines": {
+        "Dummy (prior)": {
+            "Accuracy": 0.5944797239861993,
+            "Balanced Accuracy": 0.3333333333333333,
+            "Macro Precision": 0.19815990799539976,
+            "Macro Recall": 0.3333333333333333,
+            "Macro F1": 0.24855745107877572,
+            "Weighted F1": 0.4432870947360715,
+            "MCC": 0.0,
+            "Macro ROC-AUC (OvR)": 0.5,
+            "Log Loss": 0.9554182680830512
+        },
+        "Logistic Regression (default baseline)": {
+            "Accuracy": 0.9556477823891194,
+            "Balanced Accuracy": 0.9596361667914658,
+            "Macro Precision": 0.9416307771300341,
+            "Macro Recall": 0.9596361667914658,
+            "Macro F1": 0.9501565058802853,
+            "Weighted F1": 0.9560023851596181,
+            "MCC": 0.9228874915104474,
+            "Macro ROC-AUC (OvR)": 0.9895898161176695,
+            "Log Loss": 0.14142395049028542
+        }
+    },
+    "reproducibility": {
+        "python": "3.14.3",
+        "numpy": "2.4.4",
+        "pandas": "3.0.2",
+        "scikit_learn": "1.9.1",
+        "xgboost": "3.4.1",
+        "torch": "2.14.1+cpu",
+        "plotly": "7.1.0",
+        "random_state": 42,
+        "test_split": "StratifiedGroupKFold(n_splits=5), first fold",
+        "cv": "StratifiedGroupKFold(n_splits=5), saved folds",
+        "dl_validation_split": "StratifiedGroupKFold(n_splits=8), first fold",
+        "rows_raw": 100000,
+        "rows_after_cleaning": 99993,
+        "rows_train": 79994,
+        "rows_test": 19999,
+        "data_fingerprint_sha256": "9ef3f3e7a99f9fe8",
+        "selected_model": "Random Forest",
+        "selected_feature_set": "B_photometric_redshift",
+        "final_ml_model": "Random Forest",
+        "device": "cpu"
+    }
+}

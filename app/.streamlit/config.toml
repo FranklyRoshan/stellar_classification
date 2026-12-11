@@ -1,0 +1,22 @@
+# Follows Streamlit's built-in appearance switch (menu > Settings > Theme).
+# Dark is pure black, light is pure white.
+
+[theme.light]
+primaryColor = "#09090B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F5"
+textColor = "#09090B"
+borderColor = "#E4E4E7"
+
+[theme.dark]
+primaryColor = "#FFFFFF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#0C0C0E"
+textColor = "#F4F4F5"
+borderColor = "#232327"
+
+[server]
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,3 @@
+Comparison,Model,Difference (point),CI Lower,CI Upper,Bootstrap p,Statistically Worse
+Random Forest - Logistic Regression (default baseline),Logistic Regression (default baseline),0.025761982502642944,0.024477165523458737,0.027225703601875484,0.0,True
+Random Forest - Dummy (prior),Dummy (prior),0.7273187234579991,0.7257082871172997,0.7288157187365097,0.0,True

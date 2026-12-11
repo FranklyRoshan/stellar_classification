@@ -1,0 +1,35 @@
+# SDSS17 Stellar Classification - dependencies of main.ipynb
+# Versions are intentionally not pinned. The notebook was last executed with
+# (recorded by its reproducibility cell, Section 22.6):
+#   Python 3.14.3, numpy 2.4.4, pandas 3.0.2, scikit-learn 1.9.1,
+#   xgboost 3.4.1, torch 2.14.1 (CPU build), plotly 7.1.0
+# scipy, statsmodels, safetensors, joblib, and python-dotenv were not version-logged.
+
+# Scientific stack and statistics (Sections 4 to 10, 18, 19)
+numpy
+pandas
+scipy
+statsmodels
+
+# Machine learning and deep learning (Sections 11 to 21)
+scikit-learn
+xgboost
+torch
+safetensors
+
+# Visualization (Plotly only)
+plotly
+
+# Artifact serialization and configuration (Sections 2, 10, 22)
+joblib
+python-dotenv
+
+# Notebook runtime (IPython.display is imported by the notebook)
+ipython
+jupyter
+
+# Optional data-ingestion back ends: imported only when the matching
+# DATA_SOURCE is selected in Section 2.3
+kaggle                  # DATA_SOURCE = "API"
+mysql-connector-python  # DATA_SOURCE = "MYSQL"
+# DATA_SOURCE = "DRIVE" needs google.colab, which Colab provides; do not pip install it.

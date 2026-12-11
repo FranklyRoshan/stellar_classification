@@ -1,0 +1,6 @@
+{# Batch summary, in the same boxed style as the model status panel. #}
+<div class="tiles" style="--n: {{ tiles|length }}">
+  {% for k, v, cls in tiles %}
+  <div class="tile"><div class="k">{{ k }}</div><div class="v"{% if cls %} style="color: {{ CLASS_META[cls].var }}"{% endif %}>{{ v }}</div></div>
+  {% endfor %}
+</div>
