@@ -1,4 +1,4 @@
-"""The five classifiers (XGBoost, Random Forest, MLP, Logistic Regression, KNN) behind one interface."""
+"""The five classifiers (Random Forest, XGBoost, MLP, KNN, Logistic Regression) behind one interface."""
 
 from .classifier import Classifier
 from .loading import Unavailable, check_available, find_model_dir, load_classifier

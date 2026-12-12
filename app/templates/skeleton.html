@@ -1,0 +1,42 @@
+{# Placeholder page drawn while the app starts: same layout as the real page, grey blocks with a light sweep. #}
+<div class="sk-page" role="status" aria-busy="true" aria-label="Loading the page">
+  <div class="sk-topbar">
+    <div class="sk sk-title"></div>
+    <div class="sk-badges">{% for _ in range(3) %}<div class="sk sk-badge"></div>{% endfor %}</div>
+  </div>
+  <div class="sk-panel">
+    <div class="sk-strip">
+      <div class="sk-tabs">{% for _ in range(5) %}<div class="sk sk-tab"></div>{% endfor %}</div>
+      <div class="sk sk-toggle"></div>
+    </div>
+    <div class="sk-bar">
+      <div class="sk-pills"><div class="sk sk-pill"></div><div class="sk sk-pill s"></div></div>
+      <div class="sk sk-chev"></div>
+    </div>
+  </div>
+  {% if single %}
+  <div class="sk-cards two">
+    <div class="sk-card tall">
+      <div class="sk sk-h"></div>
+      <div class="sk sk-line"></div>
+      <div class="sk-grid">{% for _ in range(8) %}<div class="sk sk-input"></div>{% endfor %}</div>
+      <div class="sk sk-line s"></div>
+      <div class="sk sk-btn"></div>
+      <div class="sk sk-btn"></div>
+    </div>
+    <div class="sk-card tall">
+      <div class="sk sk-h"></div>
+      <div class="sk sk-block"></div>
+      {% for _ in range(3) %}<div class="sk sk-line"></div>{% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="sk-cards one">
+    <div class="sk-card sk-file">
+      <div style="flex:1"><div class="sk sk-h" style="margin-bottom:.8rem"></div><div class="sk sk-line"></div></div>
+      <div class="sk sk-drop"></div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="sk-foot"><div class="sk sk-line" style="width:60%"></div><div class="sk sk-line s"></div></div>
+</div>

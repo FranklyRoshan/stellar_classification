@@ -90,7 +90,7 @@ def _mlp_backend(spec: ModelSpec, folder: Path, meta: dict, class_names: list[st
 _BACKENDS = {"sklearn": _sklearn_backend, "xgboost": _xgboost_backend, "mlp": _mlp_backend}
 
 
-@st.cache_resource(show_spinner="Loading the model…")
+@st.cache_resource(show_spinner=False)  # the skeleton covers the first load, so no loading text
 def load_classifier(name: str, model_dir: str) -> Classifier:
     spec, folder = BY_TAB[name], Path(model_dir)
 

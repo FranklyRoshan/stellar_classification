@@ -267,23 +267,45 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
   background: transparent;
 }
 
-/* Upload card: text on the left, dashed drop area on the right. The sample-CSV button sits INSIDE the dashed area
-   (same grid cell as the drop zone, pushed to its right end); the drop zone keeps room for it. */
-.st-key-card-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2.5rem; }
-.st-key-card-file .card-desc { margin-bottom: 0; }
+/* Upload card: text on the left, dashed drop area on the right. Kept compact: the card is only as tall as the drop
+   area plus a small margin, so there is no empty strip above or below the content. */
+.st-key-card-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem 2.5rem; padding: .95rem 1.4rem !important; }
+.st-key-card-file .card-title { margin-bottom: .2rem; }
+.st-key-card-file .card-desc  { margin-bottom: 0; }
+.st-key-card-file [data-testid="stMarkdown"],
+.st-key-card-file [data-testid="stMarkdown"] > div,
+.st-key-card-file [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
 @media (min-width: 1600px) { .st-key-card-file .card-desc { white-space: nowrap; } }  /* one line when there is room */
 .st-key-card-file > [data-testid="stLayoutWrapper"] { width: 100%; min-width: 0; }
 .st-key-file-drop { width: max-content; max-width: 100%; min-width: 0; }
-.st-key-file-drop [data-testid="stFileUploaderDropzone"] { min-height: 6.5rem; flex-flow: row nowrap; align-items: center; gap: 1.2rem; padding: 1rem 1.6rem; }
+.st-key-file-drop [data-testid="stFileUploaderDropzone"] { min-height: 4.2rem; flex-flow: row nowrap; align-items: center; gap: 1.2rem; padding: .65rem 1.1rem; }
 .st-key-file-drop [data-testid="stFileUploaderDropzoneInstructions"] { flex: 0 0 auto; white-space: nowrap; }
-/* after a file is added: the file chip and the "+" (add files) button stay side by side on ONE line */
 .st-key-file-drop [data-testid="stFileUploaderDropzone"] > div { display: flex; flex: 0 1 auto; flex-flow: row nowrap; align-items: center; gap: 1rem; min-width: 0; }
-.st-key-file-drop [data-testid="stFileChips"],
-.st-key-file-drop [data-testid="stFileChips"] > div,
-.st-key-file-drop [data-testid="stFileChips"] > div > div { display: flex; flex-flow: row nowrap; align-items: center; min-width: 0; }
-.st-key-file-drop [data-testid="stFileChip"] { flex: 0 1 auto; min-width: 0; }
-.st-key-file-drop [data-testid="stFileUploaderDropzone"] button[aria-label="Add files"] { flex: 0 0 auto; margin: 0; }
 @media (max-width: 900px) { .st-key-card-file { grid-template-columns: minmax(0, 1fr); } .st-key-file-drop { width: 100%; } }
+
+/* After a file is added the drop area holds: [file chips ...............  "+"].
+   The chips are left-aligned, each ends with its own visible x (remove) button, and the "+" (add files) button is
+   pushed to the right edge. The dashed box is as wide as its content, so a second file simply widens it. */
+.st-key-file-drop [data-testid="stFileUploaderDropzone"] > div:has([data-testid="stFileChips"]) { flex: 1 1 auto; }
+.st-key-file-drop [data-testid="stFileChips"] {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.4rem;                  /* room between the last file and the "+" */
+  width: 100%;
+  min-width: 0;
+}
+.st-key-file-drop [data-testid="stFileChips"] > div {      /* the list of files (Streamlit makes it display: contents) */
+  display: flex;
+  flex: 0 1 auto;
+  flex-flow: row wrap;          /* wraps only when the card itself runs out of width */
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+}
+.st-key-file-drop [data-testid="stFileChips"] > div > div { display: flex; align-items: center; min-width: 0; }
+.st-key-file-drop [data-testid="stFileChips"] > button[aria-label="Add files"] { flex: 0 0 auto; margin: 0 0 0 auto; }
 
 /* "Upload" and "add files" buttons: inverted pills (the remove button is styled separately below) */
 [data-testid="stFileUploaderDropzone"] button:not([data-testid="stFileChipDeleteBtn"] *) {
@@ -300,17 +322,16 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
   opacity: .85;
 }
 
-/* Uploaded file: the remove (x) button sits exactly on the file icon and fades in on hover.
-   The chip has 4px padding and a 32px icon, so the button is placed at 4px / 4px.
+/* One file: [file icon] [name + size] [x]. The remove (x) button is always visible at the end of the chip.
    The longer selectors are needed to win over Streamlit's own button styles. */
-[data-testid="stFileChip"] { position: relative; }
+[data-testid="stFileChip"] { gap: .7rem; min-width: 0; padding: 4px 8px 4px 4px; }
 
-[data-testid="stFileChipDeleteBtn"] {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 32px;
-  height: 32px;
+[data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] {
+  position: static;
+  align-self: center;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
   margin: 0;
   padding: 0;
 }
@@ -318,30 +339,22 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   min-height: 0;
   padding: 0;
   border: 0;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--on-ink);
-  opacity: 0;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--ink);
+  opacity: 1;
   cursor: pointer;
-  transition: opacity .15s ease;
+  transition: background .15s ease;
 }
 [data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] svg { width: 16px; height: 16px; }
-
-[data-testid="stFileChip"]:hover [data-testid="stFileChipDeleteBtn"] button[kind],
-[data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] button[kind]:focus-visible { opacity: 1; }
-
 [data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] button[kind]:hover,
-[data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] button[kind]:active { background: var(--ink); color: var(--on-ink); }
-
-/* Touch screens have no hover, so keep the x visible there */
-@media (hover: none) {
-  [data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] button[kind] { opacity: 1; }
-}
+[data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] button[kind]:active,
+[data-testid="stFileChip"] [data-testid="stFileChipDeleteBtn"] button[kind]:focus-visible { background: var(--line); color: var(--ink); }
 
 /* ---------- 8. Model status card ---------- */
 /* Full width, directly under the active tab. Left: one plain-language sentence. Right: the pills, then the inputs it
@@ -350,10 +363,40 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
 .model-main  { display: flex; flex: 1 1 22rem; flex-direction: column; align-items: flex-start; gap: .55rem; }
 .model-blurb { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .model-side  { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; margin-left: auto; }
-.pills       { display: flex; gap: .4rem; }
-.pill-best   { border-color: color-mix(in srgb, var(--c-ok) 55%, transparent); color: var(--c-ok); }
-.pill        { padding: .12rem .65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .72rem; }
 .model-inputs { color: var(--muted); font-size: .78rem; text-align: right; }
+
+/* Pills. "Best model" carries a small verified-style seal with a tick cut out of it: the seal is the text colour, so it
+   is white in dark mode and black in light mode, and the tick shows the card colour through the seal. */
+.pills       { display: flex; align-items: center; gap: .4rem; }
+.pill        { display: inline-flex; align-items: center; gap: .3rem; padding: .12rem .65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .72rem; line-height: 1.2; }
+.pill-best   { padding-left: .4rem; border-color: color-mix(in srgb, var(--c-ok) 55%, transparent); color: var(--c-ok); }
+.pill-tick   { flex: 0 0 auto; width: .95rem; height: .95rem; fill: var(--ink); }
+
+/* Model status: hidden by default. The row with the pills and the chevron is always visible; clicking it (anywhere)
+   opens the details underneath. */
+.st-key-card-model { padding: .3rem 1.2rem .3rem 1.6rem !important; }
+.model-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.6rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.model-summary::-webkit-details-marker { display: none; }
+.model-summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+.model-chevron { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; margin-left: auto; padding: .15rem; color: var(--muted); transition: transform .2s ease, color .15s ease; }
+.model-summary:hover .model-chevron { color: var(--ink); }
+.model-details[open] .model-chevron { transform: rotate(180deg); }
+.model-body { padding: .5rem 0 1.1rem; }
+/* smooth open / close where the browser supports it (otherwise it simply opens) */
+@supports (interpolate-size: allow-keywords) {
+  .model-details { interpolate-size: allow-keywords; }
+  .model-details::details-content { block-size: 0; overflow: hidden; transition: block-size .25s ease, content-visibility .25s allow-discrete; }
+  .model-details[open]::details-content { block-size: auto; }
+}
 /* Streamlit gives markdown a negative bottom margin; cancel it so the space under the stats equals the side space */
 .st-key-card-model [data-testid="stMarkdown"],
 .st-key-card-stats [data-testid="stMarkdown"],
@@ -361,7 +404,6 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
 .st-key-card-stats [data-testid="stMarkdownContainer"],
 .st-key-card-model [data-testid="stMarkdown"] > div,
 .st-key-card-model [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
-.st-key-card-model { padding-bottom: 1.6rem !important; }
 .st-key-card-stats { padding: 1.1rem 1.6rem !important; }  /* the stats panel is only the boxes: same side space as the model panel */
 
 .tiles { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
@@ -487,3 +529,55 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
 .stat { text-align: right; line-height: 1.2; }
 .stat-k { color: var(--muted); font-size: .82rem; }
 .stat-v { margin-top: .15rem; color: var(--ink); font-size: 1.7rem; font-weight: 800; }
+
+/* ---------- 11. Skeleton (shown while the app starts for the first time) ---------- */
+/* Grey blocks with a soft light sweep that follow the real layout: title row, model tabs, model bar, cards, footer.
+   It is replaced by the real page as soon as the model is loaded. */
+.stApp { --sk-a: light-dark(#EDEDF0, #141417); --sk-b: light-dark(#F8F8FA, #242429); }
+.stApp:has(.sk-page) [data-testid="stStatusWidget"] { display: none; }   /* no "Running..." text while the skeleton is up */
+
+.sk {
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--sk-a) 30%, var(--sk-b) 50%, var(--sk-a) 70%) 100% 0 / 300% 100%;
+  animation: sk-shimmer 1.5s linear infinite;
+}
+@keyframes sk-shimmer { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+.sk-page   { display: flex; flex-direction: column; }
+.sk-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.sk-title  { width: min(22rem, 55%); height: 2.6rem; border-radius: 10px; }
+.sk-badges { display: flex; gap: 1.3rem; }
+.sk-badge  { width: 4.6rem; height: 1.1rem; }
+
+.sk-panel  { margin: 1.5rem 0 1rem; }
+.sk-strip  { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding: .55rem .9rem 0; border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; background: var(--strip); }
+.sk-tabs   { display: flex; gap: .4rem; align-items: flex-end; }
+.sk-tab    { width: 6.8rem; height: 2.5rem; border-radius: 10px 10px 0 0; }
+.sk-toggle { width: 17rem; height: 2.2rem; margin-bottom: .45rem; border-radius: 999px; }
+.sk-bar    { display: flex; align-items: center; justify-content: space-between; min-height: 3.2rem; padding: 0 1.4rem 0 1.6rem; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 18px 18px; background: var(--card); }
+.sk-pills  { display: flex; gap: .4rem; }
+.sk-pill   { width: 6rem; height: 1.3rem; border-radius: 999px; }
+.sk-pill.s { width: 3.6rem; }
+.sk-chev   { width: 1.4rem; height: .9rem; }
+
+.sk-cards  { display: grid; gap: 2rem; }
+.sk-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sk-cards.one { grid-template-columns: minmax(0, 1fr); }
+.sk-card   { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.sk-card.tall { min-height: 27rem; }
+.sk-h      { width: 10rem; height: 1.3rem; }
+.sk-line   { width: 70%; height: .8rem; }
+.sk-line.s { width: 45%; }
+.sk-grid   { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1.1rem; }
+.sk-input  { height: 2.6rem; border-radius: 10px; }
+.sk-block  { flex: 1 1 auto; min-height: 6rem; border-radius: 14px; }
+.sk-btn    { height: 2.4rem; border-radius: 999px; }
+.sk-file   { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+.sk-drop   { width: 20rem; max-width: 45%; height: 4.2rem; border-radius: 14px; }
+.sk-foot   { display: flex; flex-direction: column; gap: .6rem; margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .sk-cards.two { grid-template-columns: minmax(0, 1fr); }
+  .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sk-toggle { display: none; }
+}

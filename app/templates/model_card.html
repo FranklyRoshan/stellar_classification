@@ -1,27 +1,37 @@
-{# Model status panel. The model's name is not repeated here: the active tab above already shows it. #}
-<div class="model-body">
-<div class="model-head">
-  <div class="model-main">
-    <span class="pills">
-      {% if facts.best %}<span class="pill pill-best">Best model</span>{% endif %}
-      {% if facts.feature_set %}<span class="pill">Set {{ facts.feature_set }}</span>{% endif %}
+{# Model status panel, collapsed by default. The summary row (pills + chevron) is always visible, the details open below it.
+   The model's name is not repeated here: the active tab above already shows it. #}
+<details class="model-details">
+<summary class="model-summary" title="Show or hide the model details">
+  <span class="pills">
+    {% if facts.best %}
+    <span class="pill pill-best">
+      <svg class="pill-tick" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.8c.67 1.31 1.91 2.2 3.34 2.2s2.67-.89 3.33-2.2c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.2-1.91 2.2-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+      Best model
     </span>
-    {% if facts.blurb %}<p class="model-blurb">{{ facts.blurb }}</p>{% endif %}
+    {% endif %}
+    {% if facts.feature_set %}<span class="pill">Set {{ facts.feature_set }}</span>{% endif %}
+  </span>
+  <svg class="model-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</summary>
+<div class="model-body">
+  <div class="model-head">
+    <div class="model-main">
+      {% if facts.blurb %}<p class="model-blurb">{{ facts.blurb }}</p>{% endif %}
+    </div>
+    <div class="model-side">
+      <span class="model-inputs">Needs: {{ facts.inputs|join(", ") }}</span>
+      <span class="model-inputs">{{ facts.file }} · {{ "%.1f"|format(facts.size_mb) }} MB</span>
+    </div>
   </div>
-  <div class="model-side">
-    <span class="model-inputs">Needs: {{ facts.inputs|join(", ") }}</span>
-    <span class="model-inputs">{{ facts.file }} · {{ "%.1f"|format(facts.size_mb) }} MB</span>
+  <div class="tiles" style="--n: {{ facts.hyperparams|length + 5 }}">
+    {% for label, value in facts.hyperparams %}
+    <div class="tile"><div class="k">{{ label }}</div><div class="v" title="{{ value }}">{{ value }}</div></div>
+    {% endfor %}
+    <div class="tile"><div class="k">Test macro-F1</div><div class="v">{{ facts.f1 }}</div></div>
+    <div class="tile"><div class="k">Accuracy</div><div class="v">{{ facts.accuracy }}</div></div>
+    <div class="tile"><div class="k">ROC-AUC</div><div class="v">{{ facts.roc_auc }}</div></div>
+    <div class="tile"><div class="k">Features</div><div class="v">{{ facts.features }}</div></div>
+    <div class="tile"><div class="k">Inputs</div><div class="v">{{ facts.n_inputs }}</div></div>
   </div>
 </div>
-<div class="tiles" style="--n: {{ facts.hyperparams|length + 5 }}">
-  {% for label, value in facts.hyperparams %}
-  <div class="tile"><div class="k">{{ label }}</div><div class="v" title="{{ value }}">{{ value }}</div></div>
-  {% endfor %}
-  <div class="tile"><div class="k">Test macro-F1</div><div class="v">{{ facts.f1 }}</div></div>
-  <div class="tile"><div class="k">Accuracy</div><div class="v">{{ facts.accuracy }}</div></div>
-  <div class="tile"><div class="k">ROC-AUC</div><div class="v">{{ facts.roc_auc }}</div></div>
-  <div class="tile"><div class="k">Features</div><div class="v">{{ facts.features }}</div></div>
-  <div class="tile"><div class="k">Inputs</div><div class="v">{{ facts.n_inputs }}</div></div>
-</div>
-</div>
-</div>
+</details>

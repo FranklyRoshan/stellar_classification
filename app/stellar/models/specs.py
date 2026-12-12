@@ -1,4 +1,4 @@
-"""The five models, in tab order (Random Forest, XGBoost, Logistic Regression, KNN, MLP). Feature lists are fallbacks: the real ones are read from each model's summary JSON."""
+"""The five models, in tab order (Random Forest, XGBoost, MLP, KNN, Logistic Regression). Feature lists are fallbacks: the real ones are read from each model's summary JSON."""
 
 from __future__ import annotations
 
@@ -34,14 +34,14 @@ SPECS = [
               blurb="500 decision trees that each vote on the class. The most common vote wins."),
     ModelSpec("XGBoost", "xgboost", "xgboost", ("xgboost_model.json",), "XGBoost", tuple(ML_C), package="xgboost",
               blurb="Boosted decision trees: each new tree is trained to correct the mistakes of the trees before it."),
-    ModelSpec("Logistic Regression", "logistic_regression", "sklearn", ("logistic_regression.joblib",),
-              "Logistic Regression", tuple(DL_C),
-              blurb="A simple model that weighs each input and turns the total into class probabilities."),
-    ModelSpec("KNN", "knn", "sklearn", ("knn.joblib",), "KNN", tuple(DL_B),
-              blurb="Finds the most similar known objects and lets them vote on the class."),
     ModelSpec("MLP", "mlp", "mlp", ("mlp_residual.safetensors", "mlp_scaler.joblib", "mlp_config.json"),
               "Residual MLP", tuple(DL_B), package="safetensors",
               blurb="A small neural network that learns patterns in the scaled colours and redshift."),
+    ModelSpec("KNN", "knn", "sklearn", ("knn.joblib",), "KNN", tuple(DL_B),
+              blurb="Finds the most similar known objects and lets them vote on the class."),
+    ModelSpec("Logistic Regression", "logistic_regression", "sklearn", ("logistic_regression.joblib",),
+              "Logistic Regression", tuple(DL_C),
+              blurb="A simple model that weighs each input and turns the total into class probabilities."),
 ]
 
 BY_TAB = {spec.tab: spec for spec in SPECS}

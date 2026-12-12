@@ -1,8 +1,8 @@
 """
 Stellar classifier: is it a Star, a Galaxy or a Quasar?
 
-Streamlit front end for the five models trained in main.ipynb (Random Forest, XGBoost, Logistic Regression,
-KNN, MLP). The Random Forest scored best and is selected by default.
+Streamlit front end for the five models trained in main.ipynb (Random Forest, XGBoost, MLP, KNN,
+Logistic Regression). The Random Forest scored best and is selected by default.
 Run with:  streamlit run app.py
 
 Layout of the project
@@ -14,15 +14,13 @@ Layout of the project
   models/             the saved models from the notebook (not part of the code)
 """
 
-# TO RUN: python -m streamlit run DIR
-
 import pandas as pd
 import streamlit as st
 
 from stellar import examples, models
 from stellar.config import MODE_MANUAL
 from stellar.rendering import html, inject_css, note
-from stellar.views import batch, errors, header, input_card, side_cards, top_bar, verdict_card
+from stellar.views import batch, errors, header, input_card, side_cards, skeleton, top_bar, verdict_card
 from stellar.views.layout import cards_row
 
 st.set_page_config(
@@ -32,6 +30,9 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 inject_css()
+
+# ---- First launch: show a skeleton of the page while the starting model loads, then swap in the real page ----
+skeleton.finish(skeleton.show())
 
 # ---- Find the saved models (or explain what is missing) --------------------
 model_dir = models.find_model_dir()

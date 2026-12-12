@@ -1,35 +1,31 @@
-# SDSS17 Stellar Classification - dependencies of main.ipynb
-# Versions are intentionally not pinned. The notebook was last executed with
-# (recorded by its reproducibility cell, Section 22.6):
-#   Python 3.14.3, numpy 2.4.4, pandas 3.0.2, scikit-learn 1.9.1,
-#   xgboost 3.4.1, torch 2.14.1 (CPU build), plotly 7.1.0
-# scipy, statsmodels, safetensors, joblib, and python-dotenv were not version-logged.
+# Stellar Classification (SDSS17): dependencies for main.ipynb
+# The notebook was run on Python 3.14.3 with numpy 2.4.4, pandas 3.0.2, scikit-learn 1.9.1,
+# xgboost 3.4.1, torch 2.14.1 (CPU), and plotly 7.1.0. The lower bounds below are the oldest versions
+# I could justify from the code (scikit-learn 1.4 added the `params` argument of cross_validate);
+# older versions than the ones listed above were not tested.
 
-# Scientific stack and statistics (Sections 4 to 10, 18, 19)
-numpy
-pandas
-scipy
-statsmodels
+# Core data stack
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+statsmodels>=0.14
+joblib>=1.3
 
-# Machine learning and deep learning (Sections 11 to 21)
-scikit-learn
-xgboost
-torch
-safetensors
+# Machine learning and deep learning
+scikit-learn>=1.4
+xgboost>=2.0
+torch>=2.2
 
-# Visualization (Plotly only)
-plotly
+# Visualization and notebook runtime (plotly needs nbformat to render figures in Jupyter)
+plotly>=5.18
+nbformat>=5.9
+ipython>=8.0
+ipykernel>=6.0
+jupyterlab>=4.0
 
-# Artifact serialization and configuration (Sections 2, 10, 22)
-joblib
-python-dotenv
+# Configuration and data ingestion
+python-dotenv>=1.0
+kaggle>=1.6          # needed for DATA_SOURCE = "API" (the notebook default)
 
-# Notebook runtime (IPython.display is imported by the notebook)
-ipython
-jupyter
-
-# Optional data-ingestion back ends: imported only when the matching
-# DATA_SOURCE is selected in Section 2.3
-kaggle                  # DATA_SOURCE = "API"
-mysql-connector-python  # DATA_SOURCE = "MYSQL"
-# DATA_SOURCE = "DRIVE" needs google.colab, which Colab provides; do not pip install it.
+# Optional: only for DATA_SOURCE = "MYSQL"
+# mysql-connector-python>=8.0
