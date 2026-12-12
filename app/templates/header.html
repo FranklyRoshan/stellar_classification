@@ -1,0 +1,12 @@
+{# Title row with the three class badges. The divider is optional: on the main page the model tabs draw it. #}
+<div class="topbar">
+  <h1 class="title">{{ title }}</h1>
+  <div class="badges">
+    {% for cls in classes %}
+    <span class="badge" style="color:{{ CLASS_META[cls].var }}">{{ icon(cls) }} {{ cls }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% if rule %}
+<div class="rule"></div>
+{% endif %}

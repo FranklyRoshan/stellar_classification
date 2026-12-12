@@ -1,0 +1,146 @@
+{
+    "model": "MLP (selected architecture, AdamW, early stopping)",
+    "torch_version": "2.14.1+cpu",
+    "random_state": 42,
+    "final_seed": 42,
+    "trainable_parameters": 35075,
+    "feature_set": "B_photometric_redshift",
+    "features": [
+        "r",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift_symlog"
+    ],
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "ladder_selected_rung": "L4 residual blocks (default)",
+    "best_configuration": {
+        "architecture": "residual",
+        "n_blocks": 4,
+        "width": 64,
+        "weight_decay": 0.0001,
+        "lr": 0.001,
+        "label_smoothing": 0.05,
+        "dropout": 0.3,
+        "batch_size": 512
+    },
+    "search_space": {
+        "width": [
+            64,
+            128,
+            256
+        ],
+        "n_blocks": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "dropout": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+        ],
+        "weight_decay": [
+            1e-05,
+            0.0001,
+            0.001,
+            0.01
+        ],
+        "lr": [
+            0.0003,
+            0.001,
+            0.003
+        ],
+        "batch_size": [
+            512,
+            1024,
+            2048
+        ],
+        "label_smoothing": [
+            0.0,
+            0.05
+        ]
+    },
+    "search_trials": 10,
+    "feature_set_comparison": [
+        {
+            "Feature Set": "B_photometric_redshift",
+            "Number of Features": 6,
+            "Val Macro F1 (mean)": 0.9713070057241411,
+            "Val Macro F1 (std)": 0.00014649662041155143,
+            "Val Balanced Accuracy (mean)": 0.9748863083894915,
+            "Epochs Trained (mean)": 48.0
+        },
+        {
+            "Feature Set": "C_photometric_redshift_coordinates",
+            "Number of Features": 9,
+            "Val Macro F1 (mean)": 0.9700450560187888,
+            "Val Macro F1 (std)": 0.00016260233803438995,
+            "Val Balanced Accuracy (mean)": 0.9735618165649864,
+            "Epochs Trained (mean)": 30.5
+        },
+        {
+            "Feature Set": "A_photometric",
+            "Number of Features": 5,
+            "Val Macro F1 (mean)": 0.8624001195361362,
+            "Val Macro F1 (std)": 0.0009967342498234388,
+            "Val Balanced Accuracy (mean)": 0.8717583154082269,
+            "Epochs Trained (mean)": 49.5
+        }
+    ],
+    "seed_stability": [
+        {
+            "Seed": 42,
+            "Val Macro F1": 0.9713174308457794,
+            "Val Balanced Accuracy": 0.9741360383922477,
+            "Best Epoch": 45,
+            "Epochs Trained": 60
+        },
+        {
+            "Seed": 43,
+            "Val Macro F1": 0.9692984774561193,
+            "Val Balanced Accuracy": 0.9717674023742999,
+            "Best Epoch": 4,
+            "Epochs Trained": 19
+        },
+        {
+            "Seed": 44,
+            "Val Macro F1": 0.9717334396412172,
+            "Val Balanced Accuracy": 0.9740010989153977,
+            "Best Epoch": 32,
+            "Epochs Trained": 47
+        }
+    ],
+    "best_epoch": 45,
+    "metrics": {
+        "train_resubstitution": {
+            "Accuracy": 0.9754407520644627,
+            "Balanced Accuracy": 0.9758442456024549,
+            "Macro Precision": 0.9686304373509644,
+            "Macro Recall": 0.9758442456024549,
+            "Macro F1": 0.9721675770553184,
+            "Weighted F1": 0.9754460455233055,
+            "MCC": 0.9567558500139296,
+            "Macro ROC-AUC (OvR)": 0.9964798775574729,
+            "Log Loss": 0.13980074763656633
+        },
+        "validation_holdout": {
+            "Accuracy": 0.9748,
+            "Balanced Accuracy": 0.9741360383922477,
+            "Macro Precision": 0.9686083453204214,
+            "Macro Recall": 0.9741360383922477,
+            "Macro F1": 0.9713174308457794,
+            "Weighted F1": 0.9747837185317121,
+            "MCC": 0.955548462477362,
+            "Macro ROC-AUC (OvR)": 0.9955226638531173,
+            "Log Loss": 0.1418883059349723
+        }
+    }
+}

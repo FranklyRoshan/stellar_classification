@@ -1,0 +1,6 @@
+{# The five SDSS filters, so the u g r i z inputs are self-explanatory. #}
+<div class="bands">
+  {% for band, description, dot in bands %}
+  <span class="band"><i style="background:{{ dot }}"></i><b>{{ band }}</b> {{ description }}</span>
+  {% endfor %}
+</div>

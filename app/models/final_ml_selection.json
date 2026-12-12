@@ -1,0 +1,36 @@
+{
+    "final_ml_model": "Random Forest",
+    "feature_set": "B_photometric_redshift",
+    "features": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift"
+    ],
+    "shortlisted_and_tuned": true,
+    "tuned_models": [
+        "Random Forest"
+    ],
+    "eligible_models": [
+        "Random Forest"
+    ],
+    "selection_weights": {
+        "Performance": 0.5,
+        "Compute": 0.2,
+        "Interpretability": 0.2,
+        "Data Needs": 0.1
+    },
+    "selection_basis": "out-of-fold development predictions of the training split (test set not used)",
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "random_state": 42
+}

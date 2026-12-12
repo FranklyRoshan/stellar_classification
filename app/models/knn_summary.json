@@ -1,0 +1,102 @@
+{
+    "model": "K-Nearest Neighbors",
+    "scikit_learn_version": "1.9.1",
+    "random_state": 42,
+    "feature_set": "B_photometric_redshift",
+    "features": [
+        "r",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift_symlog"
+    ],
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "tuned": false,
+    "best_parameters": {
+        "kneighborsclassifier__n_neighbors": 15,
+        "kneighborsclassifier__p": 2,
+        "kneighborsclassifier__weights": "distance"
+    },
+    "tuning_grid": {
+        "kneighborsclassifier__n_neighbors": [
+            15
+        ],
+        "kneighborsclassifier__weights": [
+            "distance"
+        ],
+        "kneighborsclassifier__p": [
+            2
+        ]
+    },
+    "decision_rule": "neighbor vote",
+    "class_weights_for_prior_correction": {
+        "0": 0.5607239489142168,
+        "1": 1.7581871730625522,
+        "2": 1.5436301184824979
+    },
+    "decision_rule_comparison": [
+        {
+            "Decision Rule": "Neighbor vote (no correction)",
+            "OOF Macro F1": 0.9614698379901858,
+            "OOF Balanced Accuracy": 0.959358048475814,
+            "OOF Accuracy": 0.9666850013751032,
+            "Recall GALAXY": 0.9749337595154982,
+            "Recall QSO": 0.9050507714624819,
+            "Recall STAR": 0.9980896144494616
+        },
+        {
+            "Decision Rule": "Prior-corrected vote",
+            "OOF Macro F1": 0.9556535275993938,
+            "OOF Balanced Accuracy": 0.9623994284855523,
+            "OOF Accuracy": 0.9608845663424757,
+            "Recall GALAXY": 0.9562181940530765,
+            "Recall QSO": 0.9310958723460372,
+            "Recall STAR": 0.9998842190575431
+        }
+    ],
+    "feature_set_comparison": [
+        {
+            "Feature Set": "B_photometric_redshift",
+            "Number of Features": 6,
+            "CV Macro F1 (mean)": 0.9614689574948004,
+            "CV Macro F1 (std)": 0.0009967414237238906,
+            "CV Balanced Accuracy (mean)": 0.9593582677841758,
+            "Fit Time (s)": 0.2630924224853516
+        },
+        {
+            "Feature Set": "C_photometric_redshift_coordinates",
+            "Number of Features": 9,
+            "CV Macro F1 (mean)": 0.9560563680467947,
+            "CV Macro F1 (std)": 0.0010958538826866529,
+            "CV Balanced Accuracy (mean)": 0.9552709384421911,
+            "Fit Time (s)": 0.3385878562927246
+        },
+        {
+            "Feature Set": "A_photometric",
+            "Number of Features": 5,
+            "CV Macro F1 (mean)": 0.850315590154873,
+            "CV Macro F1 (std)": 0.002353340381364116,
+            "CV Balanced Accuracy (mean)": 0.8437784412167455,
+            "Fit Time (s)": 0.1781278133392334
+        }
+    ],
+    "best_cv_macro_f1": 0.9614689574948004,
+    "metrics": {
+        "cv_out_of_fold": {
+            "Accuracy": 0.9666850013751032,
+            "Balanced Accuracy": 0.959358048475814,
+            "Macro Precision": 0.9640329090724911,
+            "Macro Recall": 0.959358048475814,
+            "Macro F1": 0.9614698379901858,
+            "Weighted F1": 0.9664480005408159,
+            "MCC": 0.9408779206268462,
+            "Macro ROC-AUC (OvR)": 0.9881845751326847,
+            "Log Loss": 0.3694119593712349
+        }
+    }
+}

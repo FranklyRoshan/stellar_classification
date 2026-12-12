@@ -1,0 +1,108 @@
+{# About tab. Result tables are filled from notebook_results.py (see views/about.py). #}
+<div class="ab">
+
+  <div class="ab-box">
+    <div class="ab-h">About this project</div>
+    <div class="ab-sub">A student machine-learning project that tells stars, galaxies and quasars apart.</div>
+    <p>Given an object's brightness in five filters and its redshift, the app predicts whether it is a <b>star</b>, a <b>galaxy</b> or a <b>quasar (QSO)</b>, and shows how confident each model is. Five models were trained and compared on the same data, and you can try any of them from the tabs above, one object at a time or a whole CSV in batch.</p>
+    <p>The work covers the full pipeline: data exploration, feature engineering, training and tuning, and evaluation with multi-class metrics. It combines classic machine learning with a small deep-learning model built in PyTorch.</p>
+  </div>
+
+  <div class="ab-box">
+    <div class="ab-h">What the three classes are</div>
+    <div class="ab-sub">The model chooses one of these for every object.</div>
+    <div class="ab-grid3">
+      {% for cls, text in [("STAR", "A single object inside our own galaxy. Redshift is close to zero."),
+                           ("GALAXY", "A huge system of billions of stars, gas and dust. Small to medium redshift."),
+                           ("QSO", "An extremely bright galactic core powered by a black hole. Usually very distant, with a high redshift.")] %}
+      <div class="ab-cls" style="border-left-color:{{ CLASS_META[cls].var }}">
+        <b style="color:{{ CLASS_META[cls].var }}">{{ icon(cls, 16) }} {{ CLASS_META[cls].label }}</b>
+        <span>{{ text }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="ab-grid2">
+    <div class="ab-box">
+      <div class="ab-h">The data</div>
+      <div class="ab-sub">Sloan Digital Sky Survey, Data Release 17 (SDSS17).</div>
+      <p>Each row is one observed celestial object with its measurements and a catalogue label (<code>class</code>). The task is multi-class classification on structured tabular data.</p>
+      <ul>
+        <li><b>Photometry:</b> <code>u</code> <code>g</code> <code>r</code> <code>i</code> <code>z</code>, brightness in five filters (smaller means brighter).</li>
+        <li><b>Spectroscopy:</b> <code>redshift</code>, measured from the object's spectrum.</li>
+        <li><b>Sky position:</b> <code>alpha</code>, <code>delta</code> (right ascension and declination).</li>
+        <li><b>Left out:</b> catalogue IDs and observation bookkeeping fields, since they describe how an object was recorded, not what it is.</li>
+      </ul>
+    </div>
+    <div class="ab-box">
+      <div class="ab-h">How the inputs are prepared</div>
+      <div class="ab-sub">The brightness values you enter are turned into features automatically.</div>
+      <ul>
+        <li><b>Colours:</b> differences between neighbouring filters (<code>u_g</code>, <code>g_r</code>, <code>r_i</code>, <code>i_z</code>) capture the object's colour.</li>
+        <li><b>Redshift:</b> very skewed, so the linear models and the neural network use a symmetric-log version.</li>
+        <li><b>Less redundancy:</b> those models keep a single anchor band (<code>r</code>) instead of all five raw magnitudes, which are strongly correlated.</li>
+        <li><b>Three feature sets</b> were compared (see below). The tag under each model's tab shows the set it uses.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ab-box">
+    <div class="ab-h">Feature sets: what Set A, B and C mean</div>
+    <div class="ab-sub">Each model was trained on three growing sets of inputs, and the best one for that model is shown under its tab.</div>
+    <div class="ab-scroll"><table class="ab-table">
+      <thead><tr><th>Set</th><th>Adds</th><th>Random Forest and XGBoost</th><th>MLP, KNN and Logistic Regression</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b></td><td>Photometry only</td><td><b>9:</b> <code>u</code> <code>g</code> <code>r</code> <code>i</code> <code>z</code> <code>u_g</code> <code>g_r</code> <code>r_i</code> <code>i_z</code></td><td><b>5:</b> <code>r</code> <code>u_g</code> <code>g_r</code> <code>r_i</code> <code>i_z</code></td></tr>
+        <tr><td><b>B</b></td><td>+ redshift</td><td><b>10:</b> Set A + <code>redshift</code></td><td><b>6:</b> Set A + <code>redshift_symlog</code></td></tr>
+        <tr><td><b>C</b></td><td>+ sky coordinates</td><td><b>12:</b> Set B + <code>alpha</code> <code>delta</code></td><td><b>9:</b> Set B + <code>alpha_sin</code> <code>alpha_cos</code> <code>delta</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="ab-note">Tree-based models cope with raw magnitudes and correlated inputs, so they get all five. The other three get a leaner version: one anchor band, a log-scaled redshift, and right ascension split into sine and cosine so 0° and 360° meet. In the comparison below, Random Forest, MLP and KNN did best with Set B, and XGBoost and Logistic Regression with Set C.</div>
+  </div>
+
+  <div class="ab-grid2">
+  <div class="ab-box">
+    <div class="ab-h">Model comparison on the test set</div>
+    <div class="ab-sub">All five models were scored on the same held-out rows.</div>
+    <div class="ab-scroll"><table class="ab-table">
+      <thead><tr><th>Model</th><th>Features</th><th class="n">Accuracy</th><th class="n">Macro F1</th><th class="n">Macro ROC-AUC</th></tr></thead>
+      <tbody>
+        {% for row in leaderboard %}
+        <tr{% if row["Model"] == best %} class="ab-best"{% endif %}><td>{{ row["Model"] }}{% if row["Model"] == best %} <span class="ab-pill">Best model</span>{% endif %}</td><td>{{ row["Features"] }}</td><td class="n">{{ "%g"|format(row["Accuracy"]) }}</td><td class="n">{{ "%g"|format(row["Macro F1"]) }}</td><td class="n">{{ "%g"|format(row["Macro ROC-AUC"]) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <div class="ab-note">Macro scores give every class equal weight, so the smaller quasar class counts as much as the large galaxy class.</div>
+  </div>
+
+  <div class="ab-box">
+    <div class="ab-h">{{ best }}, per class</div>
+    <div class="ab-sub">How the best model does on each kind of object.</div>
+    <div class="ab-scroll"><table class="ab-table">
+      <thead><tr><th>Class</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Test rows</th></tr></thead>
+      <tbody>
+        {% for row in per_class %}
+        <tr><td><b style="color:{{ CLASS_META[row["Class"]].var }}">{{ icon(row["Class"], 16) }} {{ row["Class"] }}</b></td><td class="n">{{ "%g"|format(row["Precision"]) }}</td><td class="n">{{ "%g"|format(row["Recall"]) }}</td><td class="n">{{ "%g"|format(row["F1"]) }}</td><td class="n">{{ row["Test rows"] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <div class="ab-note">{{ CLASS_META[hardest["Class"]].label }}s are the hardest class (F1 {{ "%.3f"|format(hardest["F1"]) }}), {{ CLASS_META[easiest["Class"]].label|lower }}s the easiest (F1 {{ "%.3f"|format(easiest["F1"]) }}).</div>
+  </div>
+  </div>
+
+  <div class="ab-box">
+    <div class="ab-h">Good to know</div>
+    <div class="ab-grid2 ab-tight">
+      <ul>
+        <li>Redshift matters most. Shuffling it wrecks the model, while most brightness values barely change the result.</li>
+        <li>Galaxy examples on the page are real SDSS17 rows. Star and quasar examples are typical values, not catalogue objects.</li>
+      </ul>
+      <ul>
+        <li>Entering values far outside the range seen in training can give unreliable answers.</li>
+        <li>Built with Python, Pandas, NumPy, Scikit-learn, XGBoost and PyTorch.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>

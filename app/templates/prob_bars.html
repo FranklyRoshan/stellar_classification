@@ -1,0 +1,8 @@
+{# rows: list of (class, percentage), highest first #}
+{% for cls, pct in rows %}
+<div class="prob-row" style="--c:{{ CLASS_META[cls].var }}">
+  <div class="n">{{ icon(cls, 16) }}{{ CLASS_META[cls].label }}</div>
+  <div class="bar"><span style="width:{{ '%.2f'|format([pct, 0.6]|max) }}%"></span></div>
+  <div class="v">{{ "%.1f"|format(pct) }}%</div>
+</div>
+{% endfor %}

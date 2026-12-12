@@ -1,0 +1,30 @@
+{
+    "architecture": {
+        "architecture": "residual",
+        "n_blocks": 4,
+        "width": 64,
+        "weight_decay": 0.0001,
+        "lr": 0.001,
+        "label_smoothing": 0.05,
+        "dropout": 0.3,
+        "batch_size": 512
+    },
+    "input_dim": 6,
+    "n_classes": 3,
+    "features": [
+        "r",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift_symlog"
+    ],
+    "feature_set": "B_photometric_redshift",
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "scaler_file": "mlp_scaler.joblib",
+    "weights_file": "mlp_residual.safetensors"
+}
