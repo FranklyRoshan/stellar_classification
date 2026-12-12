@@ -19,17 +19,27 @@
         "QSO",
         "STAR"
     ],
-    "tuned": false,
     "best_parameters": {
-        "logisticregression__C": 1.0,
-        "logisticregression__class_weight": "balanced"
+        "logisticregression__C": 31.622776601683793,
+        "logisticregression__class_weight": null
     },
     "tuning_grid": {
         "logisticregression__C": [
-            1.0
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0,
+            31.622776601683793,
+            100.0
         ],
         "logisticregression__class_weight": [
-            "balanced"
+            "balanced",
+            null
         ]
     },
     "feature_set_comparison": [
@@ -39,7 +49,7 @@
             "CV Macro F1 (mean)": 0.9519256569547183,
             "CV Macro F1 (std)": 0.0016137182544208992,
             "CV Balanced Accuracy (mean)": 0.960547219539639,
-            "Fit Time (s)": 0.7066205978393555
+            "Fit Time (s)": 0.8671928882598877
         },
         {
             "Feature Set": "B_photometric_redshift",
@@ -47,7 +57,7 @@
             "CV Macro F1 (mean)": 0.9501178661366974,
             "CV Macro F1 (std)": 0.0018823729555015511,
             "CV Balanced Accuracy (mean)": 0.9595330057988448,
-            "Fit Time (s)": 0.5311899185180664
+            "Fit Time (s)": 0.9540979862213135
         },
         {
             "Feature Set": "A_photometric",
@@ -55,32 +65,43 @@
             "CV Macro F1 (mean)": 0.6467399901696353,
             "CV Macro F1 (std)": 0.005666383305662088,
             "CV Balanced Accuracy (mean)": 0.6882326575411175,
-            "Fit Time (s)": 0.2649072647094727
+            "Fit Time (s)": 0.6129895210266113
         }
     ],
-    "best_cv_macro_f1": 0.9519256569547183,
+    "best_cv_macro_f1": 0.9617888312637819,
     "metrics": {
         "train_resubstitution": {
-            "Accuracy": 0.9575468160112008,
-            "Balanced Accuracy": 0.9606652788207252,
-            "Macro Precision": 0.9443657953849227,
-            "Macro Recall": 0.9606652788207252,
-            "Macro F1": 0.9521548717068448,
-            "Weighted F1": 0.9578108000137417,
-            "MCC": 0.926000924798178,
-            "Macro ROC-AUC (OvR)": 0.9899696728160655,
-            "Log Loss": 0.1404368120666053
+            "Accuracy": 0.9669850238767908,
+            "Balanced Accuracy": 0.9585838938130644,
+            "Macro Precision": 0.96549386425054,
+            "Macro Recall": 0.9585838938130644,
+            "Macro F1": 0.9617669493716604,
+            "Weighted F1": 0.9667212127647515,
+            "MCC": 0.9413599609238753,
+            "Macro ROC-AUC (OvR)": 0.9897460220246189,
+            "Log Loss": 0.11902903236130297
         },
         "cv_out_of_fold": {
-            "Accuracy": 0.9573217991349351,
-            "Balanced Accuracy": 0.9605471529623268,
-            "Macro Precision": 0.9440404889001816,
-            "Macro Recall": 0.9605471529623268,
-            "Macro F1": 0.9519210989539708,
-            "Weighted F1": 0.9575942702934438,
-            "MCC": 0.9256303422519392,
-            "Macro ROC-AUC (OvR)": 0.9899226174942083,
-            "Log Loss": 0.14075105924229825
+            "Accuracy": 0.9669975248143611,
+            "Balanced Accuracy": 0.9586139192941855,
+            "Macro Precision": 0.9655036744638168,
+            "Macro Recall": 0.9586139192941855,
+            "Macro F1": 0.9617897880449467,
+            "Weighted F1": 0.9667360287022332,
+            "MCC": 0.9413815604287822,
+            "Macro ROC-AUC (OvR)": 0.9897062702452925,
+            "Log Loss": 0.11927564870436963
+        },
+        "test": {
+            "Accuracy": 0.9674983749187459,
+            "Balanced Accuracy": 0.9593130034576013,
+            "Macro Precision": 0.9658480098633454,
+            "Macro Recall": 0.9593130034576013,
+            "Macro F1": 0.9623441850075913,
+            "Weighted F1": 0.9672472014883571,
+            "MCC": 0.9422675934748476,
+            "Macro ROC-AUC (OvR)": 0.9892861109899759,
+            "Log Loss": 0.11819004214575973
         }
     }
 }

@@ -1,0 +1,102 @@
+{
+    "chosen_model": "Random Forest",
+    "feature_set": "B_photometric_redshift",
+    "features": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift"
+    ],
+    "artifact_files": [
+        "random_forest.joblib"
+    ],
+    "best_by_test_macro_f1": "Random Forest",
+    "eligible_models": [
+        "Random Forest"
+    ],
+    "selection_weights": {
+        "Performance": 0.4,
+        "Robustness": 0.2,
+        "Compute": 0.15,
+        "Interpretability": 0.15,
+        "Data Needs": 0.1
+    },
+    "selection_rule": "Stage 1: not statistically worse than the best (paired cluster bootstrap); Stage 2: highest weighted scorecard among the eligible models",
+    "significance_level": 0.05,
+    "bootstrap_draws": 1000,
+    "noise_levels_mag": [
+        0.0,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+    ],
+    "scorecard": {
+        "Random Forest": {
+            "Performance": 1.0,
+            "Robustness": 0.9940298054719733,
+            "Compute": 0.3552871207856728,
+            "Interpretability": 0.6,
+            "Data Needs": 0.75,
+            "Weighted Score": 0.8170990292122455,
+            "Eligible": true
+        },
+        "XGBoost": {
+            "Performance": 0.9972950379758263,
+            "Robustness": 0.99479442301158,
+            "Compute": 0.42335866626122226,
+            "Interpretability": 0.8,
+            "Data Needs": 0.75,
+            "Weighted Score": 0.85638069973183,
+            "Eligible": false
+        },
+        "Residual MLP": {
+            "Performance": 0.9915684530547895,
+            "Robustness": 0.9821118871818862,
+            "Compute": 0.36928854455566273,
+            "Interpretability": 0.4,
+            "Data Needs": 0.25,
+            "Weighted Score": 0.7334430403416424,
+            "Eligible": false
+        },
+        "KNN": {
+            "Performance": 0.9862815740528746,
+            "Robustness": 0.987568504912695,
+            "Compute": 0.5,
+            "Interpretability": 0.4,
+            "Data Needs": 0.0,
+            "Weighted Score": 0.7270263306036888,
+            "Eligible": false
+        },
+        "Logistic Regression": {
+            "Performance": 0.9851338793412417,
+            "Robustness": 0.9995956527669779,
+            "Compute": 1.0,
+            "Interpretability": 1.0,
+            "Data Needs": 0.25,
+            "Weighted Score": 0.9189726822898924,
+            "Eligible": false
+        }
+    },
+    "test_macro_f1_interval": {
+        "estimate": 0.9768663987590297,
+        "lower": 0.9742685761537802,
+        "upper": 0.9792057393537335
+    },
+    "sensitivity_win_share": {
+        "Weights near the base values (Dirichlet, concentration 30)": {
+            "Random Forest": 1.0
+        },
+        "Arbitrary weights (Dirichlet, all ones)": {
+            "Random Forest": 1.0
+        }
+    },
+    "needs_redshift": true,
+    "native_nan_support": true
+}

@@ -1,9 +1,9 @@
 {
-    "model": "MLP (selected architecture, AdamW, early stopping)",
+    "model": "Residual MLP (batch norm, dropout, AdamW, early stopping)",
     "torch_version": "2.14.1+cpu",
     "random_state": 42,
     "final_seed": 42,
-    "trainable_parameters": 35075,
+    "trainable_parameters": 102147,
     "feature_set": "B_photometric_redshift",
     "features": [
         "r",
@@ -18,15 +18,13 @@
         "QSO",
         "STAR"
     ],
-    "ladder_selected_rung": "L4 residual blocks (default)",
     "best_configuration": {
-        "architecture": "residual",
-        "n_blocks": 4,
-        "width": 64,
-        "weight_decay": 0.0001,
-        "lr": 0.001,
-        "label_smoothing": 0.05,
-        "dropout": 0.3,
+        "width": 128,
+        "weight_decay": 0.01,
+        "n_blocks": 3,
+        "lr": 0.003,
+        "label_smoothing": 0.0,
+        "dropout": 0.0,
         "batch_size": 512
     },
     "search_space": {
@@ -68,7 +66,7 @@
             0.05
         ]
     },
-    "search_trials": 10,
+    "search_trials": 20,
     "feature_set_comparison": [
         {
             "Feature Set": "B_photometric_redshift",
@@ -98,22 +96,22 @@
     "seed_stability": [
         {
             "Seed": 42,
-            "Val Macro F1": 0.9713174308457794,
-            "Val Balanced Accuracy": 0.9741360383922477,
+            "Val Macro F1": 0.9720666751372112,
+            "Val Balanced Accuracy": 0.9764311151608527,
             "Best Epoch": 45,
             "Epochs Trained": 60
         },
         {
             "Seed": 43,
-            "Val Macro F1": 0.9692984774561193,
-            "Val Balanced Accuracy": 0.9717674023742999,
-            "Best Epoch": 4,
-            "Epochs Trained": 19
+            "Val Macro F1": 0.9714372133954389,
+            "Val Balanced Accuracy": 0.9741921079184603,
+            "Best Epoch": 14,
+            "Epochs Trained": 29
         },
         {
             "Seed": 44,
-            "Val Macro F1": 0.9717334396412172,
-            "Val Balanced Accuracy": 0.9740010989153977,
+            "Val Macro F1": 0.9717302495823782,
+            "Val Balanced Accuracy": 0.9748392732726977,
             "Best Epoch": 32,
             "Epochs Trained": 47
         }
@@ -121,26 +119,37 @@
     "best_epoch": 45,
     "metrics": {
         "train_resubstitution": {
-            "Accuracy": 0.9754407520644627,
-            "Balanced Accuracy": 0.9758442456024549,
-            "Macro Precision": 0.9686304373509644,
-            "Macro Recall": 0.9758442456024549,
-            "Macro F1": 0.9721675770553184,
-            "Weighted F1": 0.9754460455233055,
-            "MCC": 0.9567558500139296,
-            "Macro ROC-AUC (OvR)": 0.9964798775574729,
-            "Log Loss": 0.13980074763656633
+            "Accuracy": 0.9777123753464583,
+            "Balanced Accuracy": 0.9804633117311861,
+            "Macro Precision": 0.9695276617723314,
+            "Macro Recall": 0.9804633117311861,
+            "Macro F1": 0.9748555046690134,
+            "Weighted F1": 0.9777763838005827,
+            "MCC": 0.9609408213089381,
+            "Macro ROC-AUC (OvR)": 0.9980814321281395,
+            "Log Loss": 0.06893187820153127
         },
         "validation_holdout": {
-            "Accuracy": 0.9748,
-            "Balanced Accuracy": 0.9741360383922477,
-            "Macro Precision": 0.9686083453204214,
-            "Macro Recall": 0.9741360383922477,
-            "Macro F1": 0.9713174308457794,
-            "Weighted F1": 0.9747837185317121,
-            "MCC": 0.955548462477362,
-            "Macro ROC-AUC (OvR)": 0.9955226638531173,
-            "Log Loss": 0.1418883059349723
+            "Accuracy": 0.9754,
+            "Balanced Accuracy": 0.9764311151608527,
+            "Macro Precision": 0.9678704478014741,
+            "Macro Recall": 0.9764311151608527,
+            "Macro F1": 0.9720666751372112,
+            "Weighted F1": 0.975450127595456,
+            "MCC": 0.9567366995121084,
+            "Macro ROC-AUC (OvR)": 0.9958615359343669,
+            "Log Loss": 0.08589282155971534
+        },
+        "test": {
+            "Accuracy": 0.9722486124306216,
+            "Balanced Accuracy": 0.9737810841587798,
+            "Macro Precision": 0.9637231028275912,
+            "Macro Recall": 0.9737810841587798,
+            "Macro F1": 0.9686299038586942,
+            "Weighted F1": 0.972331761052961,
+            "MCC": 0.9512733477427332,
+            "Macro ROC-AUC (OvR)": 0.9960026367169473,
+            "Log Loss": 0.08833945861270955
         }
     }
 }
