@@ -1,6 +1,0 @@
-,Test Macro F1,Test Balanced Accuracy,"Inference (ms per 1,000 rows)",Artifact Size (MB),Number of Features,Needs Redshift,Noise Retention,Missing-Band Retention (Imputed),Native NaN Support,Interpretability (1-5),Interpretability Tools,"Training Cost (1-5, 5 = cheapest)",Needs Feature Scaling,Stores Training Data
-Random Forest,0.9768663987590297,0.9740543120366335,33.13341106889939,19.642508506774902,10,True,0.9971260425006185,0.990933568443328,True,3,impurity + permutation importance,3,False,False
-XGBoost,0.9742240122476952,0.9762353358408666,7.8638074779410365,7.527853965759277,12,True,0.9958257333115066,0.9937631127116535,True,4,"gain, SHAP, permutation importance",2,False,False
-Residual MLP,0.9686299038586942,0.9737810841587798,5.308059020199544,0.4013853073120117,6,True,0.9872196770013933,0.9770040973623791,False,2,"permutation importance, input gradients",1,True,False
-KNN,0.9634653294074189,0.9603848081735294,53.17888317587876,7.614860534667969,6,True,0.9938581511078708,0.9812788587175193,False,2,"permutation importance, vote confidence",5,True,True
-Logistic Regression,0.9623441850075913,0.9593130034576013,0.7370602065869895,0.0020456314086914062,9,True,0.9998810148186474,0.9993102907153084,False,5,coefficients,5,True,False
