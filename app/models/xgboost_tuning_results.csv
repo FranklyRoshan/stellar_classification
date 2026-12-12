@@ -1,2 +1,0 @@
-Trees,Learning Rate,Max Depth,Min Child Weight,Subsample,Colsample,Gamma,Alpha,Lambda,CV Macro F1 (mean),CV Macro F1 (std),CV Balanced Accuracy (mean),Rank
-200,0.1,6,1,0.8,0.8,0.0,0.0,1.0,0.9744325759679698,0.0017819975804564856,0.9744223348301931,1
