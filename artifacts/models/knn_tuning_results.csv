@@ -1,0 +1,2 @@
+k,Weights,Metric,CV Macro F1 (mean),CV Macro F1 (std),CV Balanced Accuracy (mean),Rank
+15,distance,Euclidean,0.9614689574948004,0.0009967414237238906,0.9593582677841758,1

@@ -1,0 +1,86 @@
+{
+    "model": "Logistic Regression (multinomial, L2)",
+    "scikit_learn_version": "1.9.1",
+    "random_state": 42,
+    "feature_set": "C_photometric_redshift_coordinates",
+    "features": [
+        "r",
+        "u_g",
+        "g_r",
+        "r_i",
+        "i_z",
+        "redshift_symlog",
+        "alpha_sin",
+        "alpha_cos",
+        "delta"
+    ],
+    "class_names": [
+        "GALAXY",
+        "QSO",
+        "STAR"
+    ],
+    "tuned": false,
+    "best_parameters": {
+        "logisticregression__C": 1.0,
+        "logisticregression__class_weight": "balanced"
+    },
+    "tuning_grid": {
+        "logisticregression__C": [
+            1.0
+        ],
+        "logisticregression__class_weight": [
+            "balanced"
+        ]
+    },
+    "feature_set_comparison": [
+        {
+            "Feature Set": "C_photometric_redshift_coordinates",
+            "Number of Features": 9,
+            "CV Macro F1 (mean)": 0.9519256569547183,
+            "CV Macro F1 (std)": 0.0016137182544208992,
+            "CV Balanced Accuracy (mean)": 0.960547219539639,
+            "Fit Time (s)": 0.7066205978393555
+        },
+        {
+            "Feature Set": "B_photometric_redshift",
+            "Number of Features": 6,
+            "CV Macro F1 (mean)": 0.9501178661366974,
+            "CV Macro F1 (std)": 0.0018823729555015511,
+            "CV Balanced Accuracy (mean)": 0.9595330057988448,
+            "Fit Time (s)": 0.5311899185180664
+        },
+        {
+            "Feature Set": "A_photometric",
+            "Number of Features": 5,
+            "CV Macro F1 (mean)": 0.6467399901696353,
+            "CV Macro F1 (std)": 0.005666383305662088,
+            "CV Balanced Accuracy (mean)": 0.6882326575411175,
+            "Fit Time (s)": 0.2649072647094727
+        }
+    ],
+    "best_cv_macro_f1": 0.9519256569547183,
+    "metrics": {
+        "train_resubstitution": {
+            "Accuracy": 0.9575468160112008,
+            "Balanced Accuracy": 0.9606652788207252,
+            "Macro Precision": 0.9443657953849227,
+            "Macro Recall": 0.9606652788207252,
+            "Macro F1": 0.9521548717068448,
+            "Weighted F1": 0.9578108000137417,
+            "MCC": 0.926000924798178,
+            "Macro ROC-AUC (OvR)": 0.9899696728160655,
+            "Log Loss": 0.1404368120666053
+        },
+        "cv_out_of_fold": {
+            "Accuracy": 0.9573217991349351,
+            "Balanced Accuracy": 0.9605471529623268,
+            "Macro Precision": 0.9440404889001816,
+            "Macro Recall": 0.9605471529623268,
+            "Macro F1": 0.9519210989539708,
+            "Weighted F1": 0.9575942702934438,
+            "MCC": 0.9256303422519392,
+            "Macro ROC-AUC (OvR)": 0.9899226174942083,
+            "Log Loss": 0.14075105924229825
+        }
+    }
+}
