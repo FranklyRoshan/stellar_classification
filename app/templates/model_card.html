@@ -9,6 +9,7 @@
       Best model
     </span>
     {% endif %}
+    {% if facts.tuned %}<span class="pill">Hyperparameter-tuned model</span>{% endif %}
     {% if facts.feature_set %}<span class="pill">Set {{ facts.feature_set }}</span>{% endif %}
   </span>
   <svg class="model-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>

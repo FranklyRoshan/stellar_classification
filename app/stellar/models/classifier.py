@@ -61,6 +61,7 @@ class Classifier:
             "hyperparams": read_hyperparameters(self.spec, self.backend, self.meta, self.config or {}, self.model_dir),
             "feature_set": feature_set if feature_set in {"A", "B", "C"} else "",
             "best": self.spec.results_name == BEST_MODEL,
+            "tuned": self.spec.tuned,
             "inputs": self.inputs,
         }
 

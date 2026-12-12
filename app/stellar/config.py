@@ -51,6 +51,9 @@ MODE_PRELOADED = "Batch"      # classify a whole CSV file with the selected mode
 MODE_MANUAL = "Single"       # type one object's values and read the verdict
 DEFAULT_MODE = MODE_MANUAL  # the site opens in Single prediction mode
 
+# ---- About tab: the last tab after the five models. It is a page, not a model ----
+ABOUT_TAB = "About"
+
 # ---- Display ----------------------------------------------------------------
 # "color" is a mid-tone for charts; text and bars use the CSS variable in "var",
 # which adapts to light and dark mode (see assets/style.css).

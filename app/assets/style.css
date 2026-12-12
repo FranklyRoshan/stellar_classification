@@ -163,6 +163,7 @@ header[data-testid="stHeader"] { background: transparent; }
 /* "Prediction type" label + Single / Batch toggle: a pill group, the active option filled */
 .st-key-mode-toggle { display: flex; flex-direction: row; align-items: center; gap: .8rem; margin-bottom: .45rem; }
 .st-key-mode-toggle > [data-testid="stElementContainer"] { width: auto; }
+.st-key-mode-toggle:has(.mode-hidden) { display: none; }   /* About tab: no Single / Batch toggle (the widget stays, so the mode is remembered) */
 .mode-label { color: var(--muted); font-size: .88rem; font-weight: 600; white-space: nowrap; }
 .st-key-mode-toggle [role="radiogroup"] {
   gap: 2px;
@@ -283,16 +284,16 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
 .st-key-file-drop [data-testid="stFileUploaderDropzone"] > div { display: flex; flex: 0 1 auto; flex-flow: row nowrap; align-items: center; gap: 1rem; min-width: 0; }
 @media (max-width: 900px) { .st-key-card-file { grid-template-columns: minmax(0, 1fr); } .st-key-file-drop { width: 100%; } }
 
-/* After a file is added the drop area holds: [file chips ...............  "+"].
-   The chips are left-aligned, each ends with its own visible x (remove) button, and the "+" (add files) button is
-   pushed to the right edge. The dashed box is as wide as its content, so a second file simply widens it. */
+/* After a file is added the drop area holds: [file chips ...............].
+   The chips are left-aligned and each ends with its own visible x (remove) button. The "+" (add files) button that
+   Streamlit adds next to the chips is hidden. The dashed box is as wide as its content. */
 .st-key-file-drop [data-testid="stFileUploaderDropzone"] > div:has([data-testid="stFileChips"]) { flex: 1 1 auto; }
 .st-key-file-drop [data-testid="stFileChips"] {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 1.4rem;                  /* room between the last file and the "+" */
+  gap: 0;
   width: 100%;
   min-width: 0;
 }
@@ -305,7 +306,7 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
   min-width: 0;
 }
 .st-key-file-drop [data-testid="stFileChips"] > div > div { display: flex; align-items: center; min-width: 0; }
-.st-key-file-drop [data-testid="stFileChips"] > button[aria-label="Add files"] { flex: 0 0 auto; margin: 0 0 0 auto; }
+.st-key-file-drop [data-testid="stFileChips"] > button[aria-label="Add files"] { display: none !important; }  /* no "+" after uploading */
 
 /* "Upload" and "add files" buttons: inverted pills (the remove button is styled separately below) */
 [data-testid="stFileUploaderDropzone"] button:not([data-testid="stFileChipDeleteBtn"] *) {
@@ -581,3 +582,33 @@ div[class*="st-key-cards-"] > [data-testid="stLayoutWrapper"]:only-child { grid-
   .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sk-toggle { display: none; }
 }
+
+
+/* ---------- 12. About tab ---------- */
+/* Everything sits in st.container(key="card-about"), fused to the About tab like the model card. Class names start with ab-. */
+.st-key-card-about { padding: 1.6rem !important; }
+.ab { display: grid; gap: 1.2rem; color: var(--ink); font-size: .95rem; line-height: 1.6; }
+.ab-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.ab-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+@media (max-width: 900px) { .ab-grid2, .ab-grid3 { grid-template-columns: minmax(0, 1fr); } }
+.ab-box { min-width: 0; padding: 1.3rem 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.ab-h   { margin: 0 0 .25rem; font-size: 1.15rem; font-weight: 700; }
+.ab-sub { margin: 0 0 .9rem; color: var(--muted); font-size: .9rem; }
+.ab p   { margin: .5rem 0; }
+.ab ul  { margin: .4rem 0 0; padding-left: 1.2rem; }
+.ab li  { margin: .25rem 0; }
+.ab code { padding: .05rem .4rem; border-radius: 6px; background: var(--chip); color: var(--ink); font-size: .86em; }
+.ab-cls { padding: .9rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 14px; background: var(--chip); }
+.ab-cls b { display: flex; align-items: center; gap: .4rem; margin-bottom: .2rem; font-size: 1.02rem; }
+.ab-cls span { color: var(--muted); font-size: .88rem; }
+.ab-scroll { overflow-x: auto; }
+.ab .ab-table { width: 100%; margin: 0; border-collapse: collapse; font-size: .92rem; }
+.ab .ab-table th, .ab .ab-table td { padding: .6rem .8rem; border: 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ab .ab-table thead th { border-top: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); font-weight: 600; }
+.ab .ab-table .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ab .ab-table td code { display: inline-block; margin: .1rem .1rem; }
+.ab .ab-table tr.ab-best td { background: color-mix(in srgb, var(--c-ok) 10%, transparent); }
+.ab-pill { display: inline-block; margin-left: .4rem; padding: .05rem .55rem; border: 1px solid var(--c-ok); border-radius: 999px; color: var(--c-ok); font-size: .72rem; font-weight: 600; }
+.ab-note { margin-top: .9rem; color: var(--muted); font-size: .88rem; }
+.ab-tight { gap: 0 2.5rem; }
+.ab-tight ul { margin-top: .4rem; }

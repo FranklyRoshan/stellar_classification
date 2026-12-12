@@ -1,16 +1,17 @@
-"""The five model tabs, shown on the divider line under the title."""
+"""The five model tabs and the About tab, shown on the divider line under the title."""
 
 from __future__ import annotations
 
 import streamlit as st
 
+from ..config import ABOUT_TAB
 from ..models import DEFAULT_MODEL, TAB_ORDER
 
 
 def render() -> str:
-    """Draw the tabs and return the name of the selected model (Random Forest until the user picks another)."""
+    """Draw the tabs and return the selected tab: a model name, or ABOUT_TAB (Random Forest until the user picks another)."""
     options = dict(
-        label="Model", options=TAB_ORDER, selection_mode="single", default=DEFAULT_MODEL,
+        label="Model", options=[*TAB_ORDER, ABOUT_TAB], selection_mode="single", default=DEFAULT_MODEL,
         key="model_choice", label_visibility="collapsed",
     )
     with st.container(key="model-tabs"):

@@ -146,7 +146,7 @@ def _mlp_boxes(sources: list[dict]) -> list[tuple[str, str]]:
     boxes = [("Architecture", "Residual")]
     width, blocks = _lookup(sources, _MLP_WIDTH), _lookup(sources, _MLP_BLOCKS)
     if width is not _MISSING and blocks is not _MISSING:
-        boxes.append(("Capacity", f"{width} × {blocks}"))
+        boxes.append(("Capacity", f'{width} width x {blocks} depth',))
     elif width is not _MISSING:
         boxes.append(("Width", str(width)))
     elif blocks is not _MISSING:

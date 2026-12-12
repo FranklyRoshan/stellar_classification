@@ -14,13 +14,15 @@ Layout of the project
   models/             the saved models from the notebook (not part of the code)
 """
 
+# python -m streamlit run app.py
+
 import pandas as pd
 import streamlit as st
 
 from stellar import examples, models
-from stellar.config import MODE_MANUAL
+from stellar.config import ABOUT_TAB, MODE_MANUAL
 from stellar.rendering import html, inject_css, note
-from stellar.views import batch, errors, header, input_card, side_cards, skeleton, top_bar, verdict_card
+from stellar.views import about, batch, errors, header, input_card, side_cards, skeleton, top_bar, verdict_card
 from stellar.views.layout import cards_row
 
 st.set_page_config(
@@ -47,18 +49,26 @@ clf = None
 with st.container(key="model-panel"):
     selected, mode = top_bar.render()
 
-    # ---- Load the selected model ----------------------------------------------------------------------------
-    problem = models.check_available(selected, model_dir)
-    if problem:
-        errors.model_unavailable(selected, problem)
+    if selected == ABOUT_TAB:
+        # ---- About tab: a page of its own, no model to load ------------------------------------------------
+        about.render()
     else:
-        try:
-            clf = models.load_classifier(selected, str(model_dir))
-        except Exception as exc:  # unpickling problems, usually a library version mismatch
-            errors.model_load_failed(selected, exc)
+        # ---- Load the selected model ------------------------------------------------------------------------
+        problem = models.check_available(selected, model_dir)
+        if problem:
+            errors.model_unavailable(selected, problem)
+        else:
+            try:
+                clf = models.load_classifier(selected, str(model_dir))
+            except Exception as exc:  # unpickling problems, usually a library version mismatch
+                errors.model_load_failed(selected, exc)
 
-    if clf is not None:
-        side_cards.model_card(clf)
+        if clf is not None:
+            side_cards.model_card(clf)
+
+if selected == ABOUT_TAB:
+    html("footer.html")
+    st.stop()
 
 # ---- Page body --------------------------------------------------------------
 examples.init_state()

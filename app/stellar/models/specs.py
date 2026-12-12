@@ -23,6 +23,7 @@ class ModelSpec:
     fallback_features: tuple[str, ...]
     blurb: str = ""                 # one plain-language sentence about how the model works
     package: str | None = None     # extra pip package needed to run it
+    tuned: bool = False            # shows the "Hyperparameter-tuned model" pill on the model card
 
     @property
     def summary_file(self) -> str:
@@ -31,7 +32,7 @@ class ModelSpec:
 
 SPECS = [
     ModelSpec("Random Forest", "random_forest", "sklearn", ("random_forest.joblib",), "Random Forest", tuple(ML_B),
-              blurb="500 decision trees that each vote on the class. The most common vote wins."),
+              blurb="500 decision trees that each vote on the class. The most common vote wins.", tuned=True),
     ModelSpec("XGBoost", "xgboost", "xgboost", ("xgboost_model.json",), "XGBoost", tuple(ML_C), package="xgboost",
               blurb="Boosted decision trees: each new tree is trained to correct the mistakes of the trees before it."),
     ModelSpec("MLP", "mlp", "mlp", ("mlp_residual.safetensors", "mlp_scaler.joblib", "mlp_config.json"),

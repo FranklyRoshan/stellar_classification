@@ -3,7 +3,8 @@
 A web app for the project in `main.ipynb`. Give it an object's brightness in five filters (u, g, r, i, z) and its
 redshift, and it says whether the object is a Star, a Galaxy or a Quasar (QSO).
 
-The five models from the notebook are the tabs under the title: **Random Forest, XGBoost, Logistic Regression, KNN, MLP**.
+The five models from the notebook are the tabs under the title: **Random Forest, XGBoost, Logistic Regression, KNN, MLP**,
+followed by an **About** tab that explains the project, the data, the feature sets and the test-set results.
 The Random Forest scored best (test macro-F1 0.9769), so it is selected when the page opens.
 
 ## How the page works
@@ -17,6 +18,9 @@ The Random Forest scored best (test macro-F1 0.9769), so it is selected when the
     `confidence`, one probability per class and `predicted_class` (last column). The file's own `class` column is not repeated in the table or the download. Skipped rows have blank predictions.
   - **Single:** the model panel on top, then **Describe the object** (left) and **Verdict** (right) side by side, the same size. Type the values
     and read the class, the confidence and the probability of each class.
+- **About tab:** a page of its own (no model is loaded and the Single / Batch switch is hidden). Its text is `templates/about.html`;
+  the two result tables are filled from `stellar/notebook_results.py`, so they stay in sync with the notebook numbers.
+- After a CSV is uploaded, the file chip has only its x (remove) button; Streamlit's "+" (add files) button is hidden.
 - XGBoost and Logistic Regression were trained with the object's position on the sky, so on those two tabs two extra boxes
   appear (alpha, delta). The other three models do not use them.
 - If a model's file is missing, only that tab says so. The other tabs keep working.
@@ -48,7 +52,7 @@ your-project/
 │   ├── tables.py               banded (striped) rows for every table
 │   ├── rendering.py            loads templates and CSS and sends them to Streamlit
 │   └── views/                  one file per section of the page
-│       ├── top_bar.py  model_tabs.py  mode_toggle.py  layout.py
+│       ├── top_bar.py  model_tabs.py  mode_toggle.py  layout.py  about.py
 │       ├── header.py  input_card.py  verdict_card.py  side_cards.py
 │       └── batch.py  errors.py
 │
